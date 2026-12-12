@@ -1,0 +1,107 @@
+.auth-shell .auth-form-column {
+  background: var(--background);
+}
+.auth-workspace-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 25px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.auth-workspace-label > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.auth-shell .auth-form-card h1 {
+  font-size: clamp(2.25rem, 3vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.auth-shell .auth-product-panel {
+  position: relative;
+  grid-template-rows: auto minmax(210px, 1fr) auto;
+  gap: 16px;
+  overflow: hidden;
+  padding: clamp(28px, 3.4vw, 56px);
+  border-left: 1px solid var(--border);
+  background: #1b1c1a;
+}
+.auth-art-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c9bdab;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.auth-art-eyebrow > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef9473;
+}
+.auth-shell .auth-art-heading h2 {
+  margin-top: 25px;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.06em;
+}
+.auth-art-heading h2 > span { color: #f0a084; }
+.auth-art-heading > p:last-child {
+  max-width: 360px;
+  margin-top: 20px;
+  color: #c4bdaf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.auth-art-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  border-top: 1px solid #48483e;
+  padding-top: 20px;
+}
+.auth-art-facts > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.auth-art-facts dt { color: #c4bdaf; font-size: 10px; }
+.auth-art-facts dd { color: #f4ebda; font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
+.auth-shell .school-scene-portal {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.auth-shell .school-scene-portal figcaption { left: 0; right: 0; bottom: 1px; color: #b6ac99; font-size: 9px; }
+.auth-shell .school-scene-portal figcaption > span:first-child { color: #dbcfb9; }
+.auth-shell .school-scene-portal .scene-controls {
+  right: auto;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  background: #292a25;
+  border-color: #505045;
+  color: #ded2bb;
+}
+.auth-shell .school-scene-portal .scene-controls button { background: #414138; color: #f3e7d1; }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-form-card { animation: auth-arrive 600ms cubic-bezier(.2,.7,.2,1) both; }
+  .auth-art-heading { animation: auth-arrive 750ms cubic-bezier(.2,.7,.2,1) both; }
+}
+@keyframes auth-arrive { from { transform: translateY(16px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (max-height: 750px) and (min-width: 64rem) {
+  .auth-shell .auth-product-panel { padding: 28px 36px; gap: 12px; grid-template-rows: auto minmax(175px, 1fr) auto; }
+  .auth-shell .auth-art-heading h2 { margin-top: 14px; font-size: 34px; }
+  .auth-art-heading > p:last-child { margin-top: 14px; font-size: 12px; }
+  .auth-art-facts { padding-top: 12px; }
+  .auth-art-facts dd { font-size: 22px; }
+}

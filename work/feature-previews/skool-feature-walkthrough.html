@@ -1,0 +1,366 @@
+<style>
+  #skool-feature-walkthrough {
+    color-scheme: light dark;
+    --sk-canvas: light-dark(#f5f3ee, #141414);
+    --sk-surface: light-dark(#ffffff, #222222);
+    --sk-soft: light-dark(#ebe8e2, #292929);
+    --sk-ink: light-dark(#1c1c1c, #f7f5f1);
+    --sk-muted: light-dark(#62615e, #bdbbb7);
+    --sk-line: light-dark(#dedbd5, #363636);
+    --sk-input: light-dark(#85817b, #89857e);
+    --sk-accent: light-dark(#b53f2c, #f0806e);
+    --sk-ok: light-dark(#226449, #8bd1ad);
+    --sk-error: light-dark(#a72d30, #ffb1b3);
+    font: 14px/1.5 'Instrument Sans', 'Segoe UI', sans-serif;
+    color: var(--sk-ink);
+  }
+  #skool-feature-walkthrough * { box-sizing: border-box; }
+  #skool-feature-walkthrough [hidden] { display: none !important; }
+  #skool-feature-walkthrough h2,
+  #skool-feature-walkthrough h3,
+  #skool-feature-walkthrough p { margin: 0; }
+  #skool-feature-walkthrough h2 { font-size: 26px; font-weight: 500; letter-spacing: -.04em; }
+  #skool-feature-walkthrough h3 { font-size: 16px; font-weight: 500; }
+  #skool-feature-walkthrough button,
+  #skool-feature-walkthrough input,
+  #skool-feature-walkthrough select { font: inherit; }
+  #skool-feature-walkthrough button { cursor: pointer; }
+  #skool-feature-walkthrough button:disabled { cursor: default; opacity: .5; }
+  #skool-feature-walkthrough :focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 3px; }
+  #skool-feature-walkthrough .sk-window { background: var(--sk-canvas); border: 1px solid var(--sk-line); border-radius: 12px; overflow: hidden; }
+  #skool-feature-walkthrough .sk-header { padding: 19px 26px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--sk-surface); border-bottom: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-brand { font-size: 19px; font-weight: 500; letter-spacing: -.05em; }
+  #skool-feature-walkthrough .sk-brand span { color: var(--sk-accent); }
+  #skool-feature-walkthrough .sk-tag { font-size: 12px; color: var(--sk-muted); border-left: 1px solid var(--sk-line); padding-left: 12px; }
+  #skool-feature-walkthrough .sk-layout { display: grid; grid-template-columns: 180px minmax(0,1fr); }
+  #skool-feature-walkthrough .sk-nav { padding: 26px 12px; border-right: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-nav-label { padding: 0 10px 14px; font-size: 12px; color: var(--sk-muted); }
+  #skool-feature-walkthrough .sk-nav button { display: flex; width: 100%; align-items: center; gap: 9px; text-align: left; padding: 11px 10px; background: transparent; border: 0; border-radius: 7px; color: var(--sk-muted); }
+  #skool-feature-walkthrough .sk-nav button[aria-pressed="true"] { background: var(--sk-soft); color: var(--sk-ink); }
+  #skool-feature-walkthrough .sk-index { color: var(--sk-accent); font-variant-numeric: tabular-nums; }
+  #skool-feature-walkthrough .sk-main { min-width: 0; padding: 27px; }
+  #skool-feature-walkthrough .sk-breadcrumb { color: var(--sk-muted); font-size: 12px; margin-bottom: 12px; }
+  #skool-feature-walkthrough .sk-description { color: var(--sk-muted); margin-top: 5px; }
+  #skool-feature-walkthrough .sk-flow { margin: 20px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--sk-muted); }
+  #skool-feature-walkthrough .sk-flow b { color: var(--sk-ink); font-weight: 500; }
+  #skool-feature-walkthrough .sk-flow .sk-arrow { color: var(--sk-accent); }
+  #skool-feature-walkthrough .sk-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 14px; margin: 20px 0; }
+  #skool-feature-walkthrough .sk-field { display: grid; gap: 6px; flex: 1 1 140px; min-width: 0; }
+  #skool-feature-walkthrough .sk-field > span { font-size: 12px; font-weight: 500; }
+  #skool-feature-walkthrough .sk-field select,
+  #skool-feature-walkthrough .sk-field input { width: 100%; min-height: 41px; padding: 8px 10px; background: var(--sk-surface); border: 1px solid var(--sk-input); color: var(--sk-ink); border-radius: 7px; }
+  #skool-feature-walkthrough .sk-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(205px,1fr); gap: 18px; align-items: start; }
+  #skool-feature-walkthrough .sk-panel { background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: 10px; padding: 18px; min-width: 0; }
+  #skool-feature-walkthrough .sk-panel + .sk-panel { margin-top: 16px; }
+  #skool-feature-walkthrough .sk-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  #skool-feature-walkthrough .sk-quiet { color: var(--sk-muted); font-size: 12px; }
+  #skool-feature-walkthrough .sk-questions { display: grid; }
+  #skool-feature-walkthrough .sk-question { display: flex; align-items: flex-start; gap: 11px; padding: 15px 0; border-top: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-question:first-child { border-top: 0; padding-top: 0; }
+  #skool-feature-walkthrough input[type="checkbox"] { width: 17px; height: 17px; margin: 3px 0 0; flex: 0 0 auto; accent-color: var(--sk-ink); }
+  #skool-feature-walkthrough .sk-question-text { flex: 1; min-width: 0; }
+  #skool-feature-walkthrough .sk-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 6px; color: var(--sk-muted); font-size: 12px; }
+  #skool-feature-walkthrough .sk-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
+  #skool-feature-walkthrough .sk-row + .sk-row { border-top: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-row strong { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+  #skool-feature-walkthrough .sk-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 41px; padding: 9px 14px; border: 1px solid var(--sk-input); border-radius: 7px; background: var(--sk-surface); color: var(--sk-ink); }
+  #skool-feature-walkthrough .sk-primary { background: var(--sk-ink); color: var(--sk-surface); border-color: var(--sk-ink); }
+  #skool-feature-walkthrough .sk-block { width: 100%; margin-top: 15px; }
+  #skool-feature-walkthrough .sk-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+  #skool-feature-walkthrough .sk-check { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; }
+  #skool-feature-walkthrough .sk-empty { padding: 18px 0; color: var(--sk-muted); }
+  #skool-feature-walkthrough .sk-sheet { margin-top: 16px; background: var(--sk-surface); border: 1px solid var(--sk-line); border-radius: 5px; padding: 25px; }
+  #skool-feature-walkthrough .sk-sheet-head { padding-bottom: 16px; border-bottom: 1px solid var(--sk-line); margin-bottom: 16px; }
+  #skool-feature-walkthrough .sk-sheet li { padding: 10px 0 10px 3px; }
+  #skool-feature-walkthrough .sk-answer { margin-top: 7px; color: var(--sk-ok); }
+  #skool-feature-walkthrough .sk-status { margin-top: 14px; color: var(--sk-muted); }
+  #skool-feature-walkthrough .sk-status[data-tone="success"] { color: var(--sk-ok); }
+  #skool-feature-walkthrough .sk-status[data-tone="error"] { color: var(--sk-error); }
+  #skool-feature-walkthrough .sk-pass { margin-top: 17px; padding: 16px 0; border-top: 1px solid var(--sk-line); border-bottom: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-code { display: block; font-size: 27px; letter-spacing: .13em; font-weight: 500; font-variant-numeric: tabular-nums; margin: 5px 0; }
+  #skool-feature-walkthrough .sk-message { background: var(--sk-soft); padding: 18px; border-radius: 9px; margin-top: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #skool-feature-walkthrough .sk-log { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--sk-line); }
+  #skool-feature-walkthrough .sk-footer { padding: 12px 24px; border-top: 1px solid var(--sk-line); color: var(--sk-muted); font-size: 12px; background: var(--sk-surface); }
+  @media (max-width: 780px) {
+    #skool-feature-walkthrough .sk-layout { grid-template-columns: 155px minmax(0,1fr); }
+    #skool-feature-walkthrough .sk-grid { grid-template-columns: 1fr; }
+    #skool-feature-walkthrough .sk-main { padding: 20px; }
+  }
+  @media (max-width: 540px) {
+    #skool-feature-walkthrough .sk-layout { grid-template-columns: 1fr; }
+    #skool-feature-walkthrough .sk-header { padding: 16px; }
+    #skool-feature-walkthrough .sk-nav { display: flex; flex-wrap: wrap; gap: 5px; border-right: 0; border-bottom: 1px solid var(--sk-line); padding: 10px; }
+    #skool-feature-walkthrough .sk-nav-label { display: none; }
+    #skool-feature-walkthrough .sk-nav button { width: auto; flex: 1 1 125px; }
+    #skool-feature-walkthrough .sk-main { padding: 17px; }
+    #skool-feature-walkthrough .sk-sheet { padding: 17px; }
+    #skool-feature-walkthrough .sk-controls { gap: 10px; }
+    #skool-feature-walkthrough .sk-field input,
+    #skool-feature-walkthrough .sk-field select { font-size: 16px; }
+    #skool-feature-walkthrough .sk-button { min-height: 44px; }
+  }
+</style>
+<div id="skool-feature-walkthrough">
+  <div class="sk-window">
+    <header class="sk-header">
+      <div class="sk-brand">skool<span> os.</span></div>
+      <span class="sk-tag">Feature walkthrough · Sample school</span>
+    </header>
+    <div class="sk-layout">
+      <nav class="sk-nav" aria-label="Feature previews">
+        <p class="sk-nav-label">Explore the features</p>
+        <button type="button" data-module="questions" aria-pressed="true" aria-controls="sk-questions-panel"><span class="sk-index">04</span> Question bank</button>
+        <button type="button" data-module="pickup" aria-pressed="false" aria-controls="sk-pickup-panel"><span class="sk-index">05</span> Student pickup</button>
+        <button type="button" data-module="languages" aria-pressed="false" aria-controls="sk-languages-panel"><span class="sk-index">06</span> Languages</button>
+      </nav>
+      <main class="sk-main">
+        <section id="sk-questions-panel" aria-label="Question bank preview">
+          <p class="sk-breadcrumb">Academics / Examinations / Question bank</p>
+          <h2>Build your next paper.</h2>
+          <p class="sk-description">Teacher workspace · Class 6</p>
+          <div class="sk-flow"><b>Choose questions</b><span class="sk-arrow" aria-hidden="true">→</span><span>Review paper</span><span class="sk-arrow" aria-hidden="true">→</span><span>Check answer key</span></div>
+          <div id="sk-bank-view">
+            <div class="sk-controls">
+              <label class="sk-field"><span>Subject</span><select id="sk-subject"><option value="maths">Mathematics</option><option value="science">Science</option></select></label>
+              <label class="sk-field"><span>Difficulty</span><select id="sk-difficulty"><option value="all">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label>
+            </div>
+            <div class="sk-grid">
+              <div class="sk-panel"><div class="sk-panel-heading"><h3>Saved questions</h3><span id="sk-bank-count" class="sk-quiet"></span></div><div id="sk-question-list" class="sk-questions"></div></div>
+              <aside class="sk-panel" aria-label="Paper draft">
+                <h3>Paper draft</h3>
+                <div class="sk-row"><span>Questions</span><strong id="sk-selected-count">0</strong></div>
+                <div class="sk-row"><span>Total marks</span><strong id="sk-selected-marks">0</strong></div>
+                <div class="sk-row"><span>Subject</span><strong id="sk-draft-subject">Mathematics</strong></div>
+                <button type="button" class="sk-button sk-primary sk-block" id="sk-review-paper">Review paper</button>
+                <p class="sk-status sk-quiet" id="sk-paper-status" aria-live="polite"></p>
+              </aside>
+            </div>
+          </div>
+          <div id="sk-paper-view" hidden>
+            <div class="sk-actions"><button type="button" class="sk-button" id="sk-back-bank">Back to questions</button></div>
+            <label class="sk-check"><input type="checkbox" id="sk-show-answers"><span>Teacher copy: show answer key</span></label>
+            <article class="sk-sheet" aria-label="Sample examination paper">
+              <header class="sk-sheet-head"><p class="sk-quiet">Sample school · Practice assessment</p><h3 id="sk-paper-title">Class 6 · Mathematics</h3><p class="sk-quiet" id="sk-paper-total"></p></header>
+              <ol id="sk-paper-questions"></ol>
+            </article>
+          </div>
+        </section>
+        <section id="sk-pickup-panel" aria-label="Verified pickup preview" hidden>
+          <p class="sk-breadcrumb">Operations / Student pickup</p>
+          <h2>A verified handover.</h2>
+          <p class="sk-description">Sample student · Riya Sharma · Class 6-A</p>
+          <div class="sk-flow"><b>Parent authorises</b><span class="sk-arrow" aria-hidden="true">→</span><span>Staff verifies</span><span class="sk-arrow" aria-hidden="true">→</span><span>Departure recorded</span></div>
+          <div class="sk-grid">
+            <section class="sk-panel" aria-label="Parent pickup authorisation">
+              <div class="sk-panel-heading"><h3>Parent view</h3><span class="sk-quiet">Meera Sharma</span></div>
+              <label class="sk-field"><span>Who will collect Riya?</span><select id="sk-collector"><option value="mother">Meera Sharma · Mother</option><option value="uncle">Amit Sharma · Uncle</option></select></label>
+              <button type="button" class="sk-button sk-primary sk-block" id="sk-create-pass">Create sample pass</button>
+              <div class="sk-pass" id="sk-pass-details" hidden><p class="sk-quiet">Sample one-time pickup code</p><strong class="sk-code">482731</strong><p id="sk-pass-collector"></p><p class="sk-quiet">Valid for 15 minutes · one student · one use</p></div>
+              <div id="sk-pass-scenario" hidden class="sk-controls"><label class="sk-field"><span>Try a pass condition</span><select id="sk-pass-condition"><option value="valid">Valid</option><option value="expired">Expired</option><option value="revoked">Revoked by parent</option></select></label></div>
+            </section>
+            <section class="sk-panel" aria-label="School staff verification">
+              <div class="sk-panel-heading"><h3>Gate staff view</h3><span class="sk-quiet">School staff</span></div>
+              <label class="sk-field"><span>Pickup code</span><input id="sk-pickup-code" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter six digits"></label>
+              <label class="sk-check"><input type="checkbox" id="sk-identity"><span id="sk-identity-label">I checked the collector's identity against the authorised person.</span></label>
+              <button type="button" class="sk-button sk-primary sk-block" id="sk-verify-pass">Verify pass</button>
+              <p class="sk-status" id="sk-gate-status" role="status" aria-live="polite">Waiting for a parent-authorised pass.</p>
+              <button type="button" class="sk-button sk-block" id="sk-record-departure" hidden>Confirm handover and record departure</button>
+              <div class="sk-log" id="sk-pickup-log" hidden><p>Departure recorded · Sample only</p><p class="sk-quiet" id="sk-pickup-log-detail"></p><p class="sk-quiet">Parent confirmation would be queued here.</p></div>
+            </section>
+          </div>
+        </section>
+        <section id="sk-languages-panel" aria-label="Regional-language messaging preview" hidden>
+          <p class="sk-breadcrumb">Communication / Message languages</p>
+          <h2>The same update. Their language.</h2>
+          <p class="sk-description">Parent messages · English, Hindi and Marathi sample templates</p>
+          <div class="sk-flow"><b>Choose preference</b><span class="sk-arrow" aria-hidden="true">→</span><span>Preview translation</span><span class="sk-arrow" aria-hidden="true">→</span><span>Queue message</span></div>
+          <div class="sk-grid">
+            <section class="sk-panel" aria-label="Parent language preference">
+              <div class="sk-panel-heading"><h3>Parent preference</h3><span class="sk-quiet">Meera Sharma</span></div>
+              <label class="sk-field"><span>Preferred message language</span><select id="sk-language"><option value="en">English</option><option value="hi">हिन्दी · Hindi</option><option value="mr">मराठी · Marathi</option><option value="ta">தமிழ் · Tamil (try fallback)</option></select></label>
+              <p class="sk-status sk-quiet">Changes the message language; school records keep their original values.</p>
+              <div class="sk-controls"><label class="sk-field"><span>School event</span><select id="sk-event"><option value="absence">Absence recorded</option><option value="fees">Fee reminder</option><option value="pickup">Pickup confirmation</option></select></label></div>
+              <label class="sk-field"><span>Delivery channel</span><select id="sk-channel"><option value="WHATSAPP">WhatsApp</option><option value="SMS">SMS</option><option value="IN_APP">In-app notification</option></select></label>
+            </section>
+            <section class="sk-panel" aria-label="Translated message preview">
+              <div class="sk-panel-heading"><h3>Office preview</h3><span id="sk-language-used" class="sk-quiet">English</span></div>
+              <p class="sk-quiet" id="sk-preview-meta"></p>
+              <div class="sk-message" id="sk-translated-message" lang="en"></div>
+              <p class="sk-status sk-quiet" id="sk-language-fallback" hidden></p>
+              <label class="sk-check"><input type="checkbox" id="sk-translation-approved"><span>School reviewed this sample translation.</span></label>
+              <button type="button" class="sk-button sk-primary sk-block" id="sk-queue-message" disabled>Queue sample message</button>
+              <p class="sk-status" id="sk-message-status" aria-live="polite">Preview only · no message will be sent.</p>
+              <div class="sk-log" id="sk-message-log" hidden></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="sk-footer">Interactive proposal · Fictional records · No school data is changed and no messages are sent.</footer>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('skool-feature-walkthrough');
+  const el = id => root.querySelector('#' + id);
+  const questions = [
+    { id: 'm1', subject: 'maths', chapter: 'Fractions', level: 'Easy', marks: 1, text: 'Simplify the fraction 6/8.', answer: '3/4.' },
+    { id: 'm2', subject: 'maths', chapter: 'Fractions', level: 'Easy', marks: 2, text: 'Calculate 1/4 + 2/4. Write your answer in simplest form.', answer: '3/4.' },
+    { id: 'm3', subject: 'maths', chapter: 'Fractions', level: 'Medium', marks: 2, text: 'A ribbon is 3/4 metre long. Riya uses 1/3 metre. How much remains?', answer: '3/4 − 1/3 = 9/12 − 4/12 = 5/12 metre.' },
+    { id: 'm4', subject: 'maths', chapter: 'Algebra', level: 'Medium', marks: 3, text: 'Solve 3x + 7 = 25 and check your answer.', answer: '3x = 18, so x = 6. Check: 3 × 6 + 7 = 25.' },
+    { id: 'm5', subject: 'maths', chapter: 'Fractions', level: 'Hard', marks: 4, text: 'A tank is 2/3 full. After 1/4 of its total capacity is used, what fraction remains?', answer: '2/3 − 1/4 = 8/12 − 3/12 = 5/12 of total capacity.' },
+    { id: 's1', subject: 'science', chapter: 'Plants', level: 'Easy', marks: 1, text: 'Name the part of a plant that absorbs water from the soil.', answer: 'The roots.' },
+    { id: 's2', subject: 'science', chapter: 'Materials', level: 'Medium', marks: 3, text: 'Describe how to separate a mixture of sand and water.', answer: 'Filter the mixture. Sand stays on the filter paper; water passes through.' },
+    { id: 's3', subject: 'science', chapter: 'Electricity', level: 'Hard', marks: 4, text: 'A bulb does not light in a simple circuit. Explain two possible causes and how you would test them.', answer: 'Possible causes include a loose connection, an exhausted cell or a broken bulb filament. Check connections, then test a working cell and bulb one at a time.' }
+  ];
+  const languageNames = { en: 'English', hi: 'Hindi', mr: 'Marathi', ta: 'Tamil' };
+  const subjectNames = { maths: 'Mathematics', science: 'Science' };
+  const collectorNames = { mother: 'Meera Sharma · Mother', uncle: 'Amit Sharma · Uncle' };
+  const messages = {
+    absence: {
+      en: 'Sample school: Riya Sharma was marked absent today, 9 November. If this is unexpected, please contact the class teacher.',
+      hi: 'नमूना विद्यालय: रिया शर्मा को आज, 9 नवंबर को अनुपस्थित दर्ज किया गया है। यदि यह अप्रत्याशित है, तो कृपया कक्षा शिक्षक से संपर्क करें।',
+      mr: 'नमुना शाळा: रिया शर्मा हिची आज, 9 नोव्हेंबर रोजी अनुपस्थिती नोंदवली आहे. हे अनपेक्षित असल्यास कृपया वर्गशिक्षकांशी संपर्क साधा.'
+    },
+    fees: {
+      en: 'Sample school: Riya Sharma has a fee instalment of ₹2,500 due on 15 November. Please sign in to view the details and payment options.',
+      hi: 'नमूना विद्यालय: रिया शर्मा की ₹2,500 की फीस की किस्त 15 नवंबर को देय है। विवरण और भुगतान के विकल्प देखने के लिए कृपया साइन इन करें।',
+      mr: 'नमुना शाळा: रिया शर्मा हिच्या शुल्काचा ₹2,500 चा हप्ता 15 नोव्हेंबर रोजी देय आहे. तपशील आणि भरण्याचे पर्याय पाहण्यासाठी कृपया साइन इन करा.'
+    },
+    pickup: {
+      en: 'Sample school: Riya Sharma was collected by Meera Sharma, her authorised guardian. The school recorded the handover. Sample confirmation only.',
+      hi: 'नमूना विद्यालय: रिया शर्मा को उनकी अधिकृत अभिभावक मीरा शर्मा ले गई हैं। विद्यालय ने बच्चे को सौंपे जाने का रिकॉर्ड दर्ज कर लिया है। यह केवल नमूना पुष्टि है।',
+      mr: 'नमुना शाळा: रिया शर्मा हिला तिच्या अधिकृत पालक मीरा शर्मा घेऊन गेल्या आहेत. शाळेने हस्तांतरणाची नोंद केली आहे. ही केवळ नमुना पुष्टी आहे.'
+    }
+  };
+  const defaults = { module: 'questions', subject: 'maths', difficulty: 'all', selected: ['m1', 'm3', 'm4'], paper: false, answers: false, collector: 'mother', pass: false, passCollector: null, passCondition: 'valid', used: false, verified: false, language: 'hi', event: 'absence', channel: 'WHATSAPP' };
+  let state = { ...defaults };
+  function restore(snapshot) {
+    const saved = snapshot && snapshot.privateContent;
+    if (!saved || typeof saved !== 'object') return;
+    state.module = ['questions', 'pickup', 'languages'].includes(saved.module) ? saved.module : state.module;
+    state.subject = ['maths', 'science'].includes(saved.subject) ? saved.subject : state.subject;
+    state.difficulty = ['all', 'Easy', 'Medium', 'Hard'].includes(saved.difficulty) ? saved.difficulty : state.difficulty;
+    if (Array.isArray(saved.selected)) state.selected = saved.selected.filter(id => questions.some(q => q.id === id && q.subject === state.subject));
+    state.paper = !!saved.paper && state.selected.length > 0;
+    state.answers = !!saved.answers;
+    state.language = Object.keys(languageNames).includes(saved.language) ? saved.language : state.language;
+    state.event = Object.keys(messages).includes(saved.event) ? saved.event : state.event;
+    state.channel = ['WHATSAPP', 'SMS', 'IN_APP'].includes(saved.channel) ? saved.channel : state.channel;
+  }
+  function save() {
+    const snapshot = { module: state.module, subject: state.subject, difficulty: state.difficulty, selected: state.selected, paper: state.paper, answers: state.answers, language: state.language, event: state.event, channel: state.channel };
+    if (window.openai && typeof window.openai.setWidgetState === 'function') {
+      window.openai.setWidgetState({ modelContent: { feature: state.module, selectedQuestions: state.selected.length, messageLanguage: languageNames[state.language], messageEvent: state.event }, privateContent: snapshot }).catch(() => {});
+    }
+  }
+  function selectedQuestions() { return questions.filter(q => state.selected.includes(q.id) && q.subject === state.subject); }
+  function marks() { return selectedQuestions().reduce((sum, q) => sum + q.marks, 0); }
+  function showModule() {
+    root.querySelectorAll('[data-module]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.module === state.module)));
+    ['questions', 'pickup', 'languages'].forEach(name => { el('sk-' + name + '-panel').hidden = name !== state.module; });
+  }
+  function renderBank(keepQuestionList) {
+    el('sk-subject').value = state.subject;
+    el('sk-difficulty').value = state.difficulty;
+    const visible = questions.filter(q => q.subject === state.subject && (state.difficulty === 'all' || q.level === state.difficulty));
+    el('sk-bank-count').textContent = visible.length + ' available';
+    if (!keepQuestionList) el('sk-question-list').replaceChildren(...visible.map(q => {
+      const label = document.createElement('label'); label.className = 'sk-question';
+      const check = document.createElement('input'); check.type = 'checkbox'; check.checked = state.selected.includes(q.id); check.dataset.question = q.id; check.setAttribute('aria-label', 'Include: ' + q.text);
+      const content = document.createElement('span'); content.className = 'sk-question-text';
+      const text = document.createElement('span'); text.textContent = q.text;
+      const meta = document.createElement('span'); meta.className = 'sk-meta'; meta.textContent = q.chapter + ' · ' + q.level + ' · ' + q.marks + (q.marks === 1 ? ' mark' : ' marks');
+      content.append(text, meta); label.append(check, content); return label;
+    }));
+    el('sk-selected-count').textContent = String(selectedQuestions().length);
+    el('sk-selected-marks').textContent = String(marks());
+    el('sk-draft-subject').textContent = subjectNames[state.subject];
+    el('sk-review-paper').disabled = selectedQuestions().length === 0;
+    el('sk-paper-status').textContent = selectedQuestions().length ? 'Selected questions stay in your draft when filtering.' : 'Choose at least one question.';
+    el('sk-bank-view').hidden = state.paper;
+    el('sk-paper-view').hidden = !state.paper;
+  }
+  function renderPaper() {
+    el('sk-show-answers').checked = state.answers;
+    el('sk-paper-title').textContent = 'Class 6 · ' + subjectNames[state.subject];
+    el('sk-paper-total').textContent = selectedQuestions().length + ' questions · ' + marks() + ' marks · ' + (state.answers ? 'Teacher copy' : 'Student copy');
+    el('sk-paper-questions').replaceChildren(...selectedQuestions().map(q => {
+      const li = document.createElement('li');
+      const text = document.createElement('p'); text.textContent = q.text;
+      const score = document.createElement('p'); score.className = 'sk-quiet'; score.textContent = q.marks + (q.marks === 1 ? ' mark' : ' marks');
+      li.append(text, score);
+      if (state.answers) { const answer = document.createElement('p'); answer.className = 'sk-answer'; answer.textContent = 'Answer: ' + q.answer; li.append(answer); }
+      return li;
+    }));
+  }
+  function gateStatus(text, tone) { el('sk-gate-status').textContent = text; el('sk-gate-status').dataset.tone = tone || ''; }
+  function invalidateVerification() { state.verified = false; el('sk-record-departure').hidden = true; }
+  function renderMessage(clearApproval) {
+    el('sk-language').value = state.language; el('sk-event').value = state.event; el('sk-channel').value = state.channel;
+    const effective = messages[state.event][state.language] ? state.language : 'en';
+    el('sk-language-used').textContent = languageNames[effective];
+    el('sk-translated-message').textContent = messages[state.event][effective];
+    el('sk-translated-message').lang = effective;
+    const channelLabel = state.channel === 'IN_APP' ? 'In-app notification' : state.channel === 'SMS' ? 'SMS' : 'WhatsApp';
+    el('sk-preview-meta').textContent = 'To Meera Sharma · ' + channelLabel + ' · Sample template';
+    el('sk-language-fallback').hidden = effective === state.language;
+    el('sk-language-fallback').textContent = languageNames[state.language] + ' template unavailable. This event uses the English fallback.';
+    if (clearApproval) { el('sk-translation-approved').checked = false; el('sk-message-log').hidden = true; el('sk-message-status').textContent = 'Preview only · no message will be sent.'; el('sk-message-status').dataset.tone = ''; }
+    el('sk-queue-message').disabled = !el('sk-translation-approved').checked;
+  }
+  root.querySelectorAll('[data-module]').forEach(button => button.addEventListener('click', () => { state.module = button.dataset.module; showModule(); save(); }));
+  el('sk-subject').addEventListener('change', event => { state.subject = event.target.value; state.selected = []; state.paper = false; renderBank(); save(); });
+  el('sk-difficulty').addEventListener('change', event => { state.difficulty = event.target.value; renderBank(); save(); });
+  el('sk-question-list').addEventListener('change', event => {
+    const id = event.target.dataset.question;
+    if (!questions.some(q => q.id === id)) return;
+    state.selected = event.target.checked ? [...new Set([...state.selected, id])] : state.selected.filter(item => item !== id);
+    renderBank(true); save();
+  });
+  el('sk-review-paper').addEventListener('click', () => { if (!selectedQuestions().length) return; state.paper = true; renderBank(); renderPaper(); save(); });
+  el('sk-back-bank').addEventListener('click', () => { state.paper = false; renderBank(); save(); });
+  el('sk-show-answers').addEventListener('change', event => { state.answers = event.target.checked; renderPaper(); save(); });
+  el('sk-collector').addEventListener('change', event => { state.collector = event.target.value; });
+  el('sk-create-pass').addEventListener('click', () => {
+    state.pass = true; state.passCollector = state.collector; state.used = false; state.passCondition = 'valid';
+    invalidateVerification(); el('sk-pass-condition').value = 'valid'; el('sk-pass-details').hidden = false; el('sk-pass-scenario').hidden = false;
+    el('sk-pass-collector').textContent = 'Authorised for ' + collectorNames[state.passCollector];
+    el('sk-identity-label').textContent = 'I checked the identity of ' + collectorNames[state.passCollector] + ' against the authorisation.';
+    el('sk-identity').checked = false; el('sk-pickup-code').value = ''; el('sk-pickup-log').hidden = true;
+    gateStatus('Pass created. Enter the sample code and check the collector’s identity.');
+  });
+  el('sk-pass-condition').addEventListener('change', event => { state.passCondition = event.target.value; invalidateVerification(); gateStatus('Pass condition changed. Verify again before handover.'); });
+  el('sk-pickup-code').addEventListener('input', invalidateVerification);
+  el('sk-identity').addEventListener('change', invalidateVerification);
+  el('sk-verify-pass').addEventListener('click', () => {
+    invalidateVerification();
+    if (!state.pass) { gateStatus('No pass exists. A parent must authorise the pickup first.', 'error'); return; }
+    if (state.used) { gateStatus('Blocked: this pass has already been used.', 'error'); return; }
+    if (state.passCondition !== 'valid') { gateStatus('Blocked: this pass is ' + state.passCondition + '. Request a new authorisation.', 'error'); return; }
+    if (el('sk-pickup-code').value.trim() !== '482731') { gateStatus('Code does not match. Do not release the student.', 'error'); return; }
+    if (!el('sk-identity').checked) { gateStatus('Code matches. Staff must check the collector’s identity before handover.', 'error'); return; }
+    state.verified = true; el('sk-record-departure').hidden = false; gateStatus('Verified: ' + collectorNames[state.passCollector] + '. Staff may now confirm handover.', 'success');
+  });
+  el('sk-record-departure').addEventListener('click', () => {
+    if (!state.verified || state.used || state.passCondition !== 'valid' || !el('sk-identity').checked || el('sk-pickup-code').value.trim() !== '482731') return;
+    state.used = true; invalidateVerification(); el('sk-pickup-log').hidden = false;
+    el('sk-pickup-log-detail').textContent = 'Riya Sharma → ' + collectorNames[state.passCollector] + ' · pass consumed';
+    gateStatus('Handover recorded. This one-time pass cannot be reused.', 'success');
+  });
+  [['sk-language', 'language'], ['sk-event', 'event'], ['sk-channel', 'channel']].forEach(([id, key]) => el(id).addEventListener('change', event => { state[key] = event.target.value; renderMessage(true); save(); }));
+  el('sk-translation-approved').addEventListener('change', () => { el('sk-queue-message').disabled = !el('sk-translation-approved').checked; });
+  el('sk-queue-message').addEventListener('click', () => {
+    if (!el('sk-translation-approved').checked) return;
+    const effective = messages[state.event][state.language] ? state.language : 'en';
+    el('sk-message-status').textContent = 'Queued in the simulation. Nothing was sent.'; el('sk-message-status').dataset.tone = 'success';
+    el('sk-message-log').hidden = false; el('sk-message-log').textContent = languageNames[effective] + ' · ' + (state.channel === 'IN_APP' ? 'In-app' : state.channel) + ' · Sample queue entry';
+    el('sk-queue-message').disabled = true;
+  });
+  restore(window.openai && window.openai.widgetState);
+  showModule(); renderBank(); renderPaper(); renderMessage(false);
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail && event.detail.globals && Object.prototype.hasOwnProperty.call(event.detail.globals, 'widgetState')) { restore(event.detail.globals.widgetState); showModule(); renderBank(); renderPaper(); renderMessage(true); }
+  });
+})();
+</script>

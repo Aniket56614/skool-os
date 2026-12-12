@@ -1,0 +1,6 @@
+@media print {
+  body *:not(:has(.question-paper-print)):not(.question-paper-print):not(.question-paper-print *) { display: none !important; }
+  .question-paper-print { position: static; width: 100%; border: 0; box-shadow: none; color: #111; background: #fff; }
+  .question-paper-print * { color: #111 !important; }
+  @page { size: A4; margin: 16mm; }
+}

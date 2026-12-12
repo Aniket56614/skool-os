@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "crons": [
+    { "path": "/api/cron/alerts", "schedule": "30 1 * * *" },
+    { "path": "/api/cron/homework-reminders", "schedule": "30 12 * * *" },
+    { "path": "/api/cron/daily-digest", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/plan-reminders", "schedule": "30 3 * * *" },
+    { "path": "/api/cron/purge-schools", "schedule": "0 21 * * *" },
+    { "path": "/api/cron/weekly-digest", "schedule": "30 3 * * 1" }
+  ]
+}
